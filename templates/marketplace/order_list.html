@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% load marketplace_extras %}
+{% block title %}Your orders · Makers Market{% endblock %}
+{% block content %}
+<section class="page-heading"><p class="eyebrow">Buyer history</p><h1>Your orders.</h1></section>
+{% if orders %}<div class="order-list">{% for order in orders %}<a class="order-row" href="{{ order.get_absolute_url }}"><span><small>{{ order.created_at|date:"d M Y" }}</small><strong>{{ order.order_number }}</strong></span><span>{{ order.items.count }} item{{ order.items.count|pluralize }}</span><strong>{{ order.total|currency }}</strong><i aria-hidden="true">→</i></a>{% endfor %}</div>{% else %}<div class="empty-state"><h2>No orders yet.</h2><p>Your completed checkouts and clean invoice records will appear here.</p><a class="button button--primary" href="{% url 'marketplace:home' %}">Start browsing</a></div>{% endif %}
+{% endblock %}

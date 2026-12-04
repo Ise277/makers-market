@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% load marketplace_extras %}
+{% block title %}Order {{ order.order_number }} · Makers Market{% endblock %}
+{% block content %}
+<section class="page-heading"><p class="eyebrow">Invoice / {{ order.created_at|date:"d F Y" }}</p><h1>{{ order.order_number }}</h1><p>Sent to {{ order.email }}</p></section>
+<div class="checkout-layout"><div class="invoice-lines">{% for item in order.items.all %}<div><span>{{ item.quantity }} × {{ item.product_name }} <small>{{ item.store_name }} · {{ item.unit_price|currency }} each</small></span><strong>{{ item.line_total|currency }}</strong></div>{% endfor %}</div><aside class="order-summary"><p class="eyebrow">Order total</p><p class="checkout-total">{{ order.total|currency }}</p><p>Thank you for shopping at Makers Market.</p><a class="text-link" href="{% url 'marketplace:order_list' %}">All orders</a></aside></div>
+{% endblock %}

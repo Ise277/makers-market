@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Not found · Makers Market{% endblock %}
+{% block content %}
+<section class="status-page">
+  <p class="eyebrow">404 / not found</p>
+  <h1>That item is off the market.</h1>
+  <p>It may have been removed, hidden by its vendor, or the address may be incorrect.</p>
+  <a class="button button--primary" href="{% url 'marketplace:home' %}">Browse available products</a>
+</section>
+{% endblock %}

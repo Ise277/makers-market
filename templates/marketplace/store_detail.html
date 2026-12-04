@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load marketplace_extras %}
+{% block title %}{{ store.name }} · Makers Market{% endblock %}
+{% block content %}
+<section class="store-hero">
+  <div><p class="eyebrow">Independent store / {{ store.owner.username }}</p><h1>{{ store.name }}</h1></div>
+  <p>{{ store.description }}</p>
+  {% if can_manage %}<div class="store-actions"><a class="button button--primary" href="{% url 'marketplace:product_create' store.pk %}">Add product</a><a class="text-link" href="{% url 'marketplace:store_update' store.pk %}">Edit store</a><a class="text-link text-link--danger" href="{% url 'marketplace:store_delete' store.pk %}">Remove store</a></div>{% endif %}
+</section>
+<section class="catalogue catalogue--compact">
+  <div class="section-heading"><h2>{{ store.name }}’s collection</h2><p>{{ products|length }} item{{ products|pluralize }}</p></div>
+  {% if products %}<div class="product-grid">
+    {% for product in products %}<article class="product-card">
+      <a class="product-card__image" href="{{ product.get_absolute_url }}">{% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">{% else %}<div class="product-art"><span>{{ store.name }}</span><i></i><b></b></div>{% endif %}</a>
+      <div class="product-card__details"><h3><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></h3><p>{{ product.price|currency }} · {{ product.stock }} in stock {% if not product.is_active %}· Draft{% endif %}</p>{% if can_manage %}<a class="text-link" href="{% url 'marketplace:product_update' product.pk %}">Edit product</a>{% endif %}</div>
+    </article>{% endfor %}
+  </div>{% else %}<div class="empty-state"><h3>No products on the shelf.</h3><p>{% if can_manage %}Add your first product to open this collection to buyers.{% else %}This vendor has not published any products yet.{% endif %}</p>{% if can_manage %}<a class="button button--primary" href="{% url 'marketplace:product_create' store.pk %}">Add the first product</a>{% endif %}</div>{% endif %}
+</section>
+{% endblock %}

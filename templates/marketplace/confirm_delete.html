@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Confirm removal · Makers Market{% endblock %}
+{% block content %}
+<section class="status-page status-page--warning">
+  <p class="eyebrow">Please confirm</p>
+  <h1>Remove {{ target }}?</h1>
+  <p>This action cannot be undone. Related store products or this review may also be removed.</p>
+  <form method="post" class="form-actions">
+    {% csrf_token %}
+    <button class="button button--danger" type="submit">Yes, remove it</button>
+    <a class="button button--quiet" href="{{ cancel_url }}">Keep it</a>
+  </form>
+</section>
+{% endblock %}

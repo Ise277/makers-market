@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Access denied · Makers Market{% endblock %}
+{% block content %}
+<section class="status-page">
+  <p class="eyebrow">403 / access denied</p>
+  <h1>This tool belongs to another role.</h1>
+  <p>Your account is authenticated, but it does not have the group and permission required for this page.</p>
+  <a class="button button--primary" href="{% url 'marketplace:home' %}">Return to the market</a>
+</section>
+{% endblock %}

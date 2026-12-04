@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load marketplace_extras %}
+{% block title %}Browse independent goods · Makers Market{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero__statement">
+    <p class="eyebrow">A market for independent makers</p>
+    <h1>Goods with a name<br>and a story.</h1>
+    <p>Discover small-batch work, meet the shops behind it, and keep every order close at hand.</p>
+    <a class="text-link text-link--light" href="#catalogue">Explore the market <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="hero__edition" aria-hidden="true">
+    <span class="edition-label">The everyday edit</span>
+    <span class="edition-mark">M</span>
+    <span class="edition-caption">Made slowly<br>Chosen well</span>
+  </div>
+</section>
+
+<section class="catalogue" id="catalogue">
+  <div class="section-heading">
+    <div><p class="eyebrow">The open market</p><h2>Find your next favourite.</h2></div>
+    <p>{{ products|length }} listing{{ products|pluralize }} shown</p>
+  </div>
+  <form class="filters" method="get" role="search">
+    <label>Search goods or shops
+      <input type="search" name="q" value="{{ query }}" placeholder="Try “ceramic” or a shop name">
+    </label>
+    <label>Filter by store
+      <select name="store">
+        <option value="">All stores</option>
+        {% for store in stores %}<option value="{{ store.pk }}" {% if selected_store == store.pk|stringformat:"s" %}selected{% endif %}>{{ store.name }}</option>{% endfor %}
+      </select>
+    </label>
+    <button class="button button--primary" type="submit">Apply filters</button>
+    {% if query or selected_store %}<a class="text-link" href="{% url 'marketplace:home' %}#catalogue">Clear filters</a>{% endif %}
+  </form>
+
+  {% if products %}
+    <div class="product-grid">
+      {% for product in products %}
+        <article class="product-card">
+          <a class="product-card__image" href="{{ product.get_absolute_url }}" aria-label="View {{ product.name }}">
+            {% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
+            {% else %}<div class="product-art"><span>{{ product.store.name }}</span><i></i><b></b></div>{% endif %}
+          </a>
+          <div class="product-card__details">
+            <a class="store-name" href="{{ product.store.get_absolute_url }}">{{ product.store.name }}</a>
+            <h3><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></h3>
+            <p>{{ product.price|currency }} <span>· {{ product.stock }} in stock</span></p>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <h3>No products match this view.</h3>
+      <p>The market starts empty and fills only through vendor activity. Try another search or return later.</p>
+      {% if is_vendor %}<a class="button button--primary" href="{% url 'marketplace:vendor_dashboard' %}">Manage your shop</a>{% endif %}
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

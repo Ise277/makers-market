@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }} · Makers Market{% endblock %}
+{% block content %}
+<section class="form-layout">
+  <div class="form-intro"><p class="eyebrow">Makers Market / details</p><h1>{{ heading }}</h1><p>Fields marked with an asterisk are required. Review your entries before saving.</p></div>
+  <form method="post" enctype="multipart/form-data" class="form-panel" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+    {% for field in form %}
+      <div class="field {% if field.errors %}field--error{% endif %}">
+        {% if field.field.widget.input_type == "checkbox" %}
+          <label class="checkbox-label">{{ field }} {{ field.label }}</label>
+        {% else %}
+          {{ field.label_tag }} {{ field }}
+        {% endif %}
+        {% if field.help_text %}<p class="help-text">{{ field.help_text|safe }}</p>{% endif %}
+        {{ field.errors }}
+      </div>
+    {% endfor %}
+    <div class="form-actions"><button class="button button--primary" type="submit">{{ submit_label }}</button><a class="text-link" href="{% url 'marketplace:home' %}">Cancel</a></div>
+  </form>
+</section>
+{% endblock %}
