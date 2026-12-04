@@ -1,0 +1,138 @@
+{
+  "info": {
+    "name": "Makers Market — Part 2 API",
+    "description": "Authenticated store, product, and review requests. Set the collection variables before sending. No credentials are included.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {"key": "username", "value": "{{vendor_username}}", "type": "string"},
+      {"key": "password", "value": "{{vendor_password}}", "type": "string"}
+    ]
+  },
+  "variable": [
+    {"key": "base_url", "value": "http://127.0.0.1:8000"},
+    {"key": "vendor_username", "value": ""},
+    {"key": "vendor_password", "value": ""},
+    {"key": "buyer_username", "value": ""},
+    {"key": "buyer_password", "value": ""},
+    {"key": "vendor_id", "value": "1"},
+    {"key": "store_id", "value": "1"},
+    {"key": "product_id", "value": "1"}
+  ],
+  "item": [
+    {
+      "name": "List stores as JSON (buyer)",
+      "auth": {
+        "type": "basic",
+        "basic": [
+          {"key": "username", "value": "{{buyer_username}}", "type": "string"},
+          {"key": "password", "value": "{{buyer_password}}", "type": "string"}
+        ]
+      },
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Accept", "value": "application/json"}],
+        "url": "{{base_url}}/api/stores/"
+      }
+    },
+    {
+      "name": "List stores as XML (buyer)",
+      "auth": {
+        "type": "basic",
+        "basic": [
+          {"key": "username", "value": "{{buyer_username}}", "type": "string"},
+          {"key": "password", "value": "{{buyer_password}}", "type": "string"}
+        ]
+      },
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Accept", "value": "application/xml"}],
+        "url": "{{base_url}}/api/stores/"
+      }
+    },
+    {
+      "name": "List stores under one vendor",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Accept", "value": "application/json"}],
+        "url": "{{base_url}}/api/vendors/{{vendor_id}}/stores/"
+      }
+    },
+    {
+      "name": "Create own store (vendor)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "Accept", "value": "application/json"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Clay Works\",\n  \"description\": \"Small-batch ceramics.\"\n}"
+        },
+        "url": "{{base_url}}/api/stores/"
+      }
+    },
+    {
+      "name": "Add product to owned store (vendor)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "Accept", "value": "application/json"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Stoneware mug\",\n  \"description\": \"Hand-finished mug.\",\n  \"price\": \"24.50\",\n  \"stock\": 12,\n  \"is_active\": true\n}"
+        },
+        "url": "{{base_url}}/api/stores/{{store_id}}/products/"
+      }
+    },
+    {
+      "name": "List products in store",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Accept", "value": "application/json"}],
+        "url": "{{base_url}}/api/stores/{{store_id}}/products/"
+      }
+    },
+    {
+      "name": "Retrieve product reviews",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Accept", "value": "application/json"}],
+        "url": "{{base_url}}/api/products/{{product_id}}/reviews/"
+      }
+    },
+    {
+      "name": "Anonymous request is rejected",
+      "auth": {"type": "noauth"},
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Accept", "value": "application/json"}],
+        "url": "{{base_url}}/api/stores/"
+      }
+    },
+    {
+      "name": "Buyer cannot create store",
+      "auth": {
+        "type": "basic",
+        "basic": [
+          {"key": "username", "value": "{{buyer_username}}", "type": "string"},
+          {"key": "password", "value": "{{buyer_password}}", "type": "string"}
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Denied store\",\n  \"description\": \"A buyer receives 403 Forbidden.\"\n}"
+        },
+        "url": "{{base_url}}/api/stores/"
+      }
+    }
+  ]
+}

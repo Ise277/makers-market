@@ -1,31 +1,43 @@
-# Publish this project to GitHub
+# Publish the Part 2 update to GitHub
 
-The source is ready to publish, but repository creation and pushing require the account owner's GitHub access. Do not reuse the sticky-notes repository address: the reviewer requested a repository for this eCommerce project.
+The project's public repository is:
 
-1. Sign in to GitHub and create a new, empty **public** repository, for example by choosing a clear name such as `makers-market`.
-2. Do not add GitHub's generated README, licence, or `.gitignore`; this project already contains its source files.
-3. From this project directory, run the following commands. Paste the exact HTTPS URL shown by the new GitHub repository when prompted; no placeholder address is embedded in the project.
-
-```bash
-git init
-git add .
-git commit -m "Complete Django eCommerce application part 1"
-git branch -M main
-read -p "Paste the new public GitHub repository HTTPS URL: " REPO_URL
-git remote add origin "$REPO_URL"
-git push -u origin main
+```text
+https://github.com/Ise277/makers-market
 ```
 
-4. Store the real public URL in the required text file and commit that submission detail:
+The required `ecommerce.txt` file already contains this URL, and `readme.md` contains the matching clone-first setup command.
+
+## If you are working in the existing cloned repository
+
+Review the changes, then run:
 
 ```bash
-printf '%s\n' "$REPO_URL" > ecommerce.txt
-git add ecommerce.txt
-git commit -m "Add public project repository link"
+git status
+git add .
+git commit -m "Complete Django eCommerce Application Part 2"
 git push
 ```
 
-5. Open the repository in a private/incognito browser window to confirm that it is publicly visible. Ensure the source, `Planning/`, `docs/`, `research_answers.md`, `.env.example`, and `requirements.txt` appear, while `.env`, `venv/`, database files, and media files do not.
-6. Update the clone-first section in `readme.md` to use the resulting real URL if you prefer a fixed command, then commit that documentation update.
+## If you extracted this archive as a new copy
 
-The current archive deliberately does not contain `ecommerce.txt` because no eCommerce repository URL was supplied. Running the commands above creates it with the verified value rather than an invented link.
+Clone the existing public repository into a separate working directory first, replace its files with this Part 2 source, and then commit/push from that clone. Alternatively, initialise the extracted folder and connect it explicitly:
+
+```bash
+git init -b main
+git add .
+git commit -m "Complete Django eCommerce Application Part 2"
+git remote add origin https://github.com/Ise277/makers-market.git
+git pull origin main --rebase
+git push -u origin main
+```
+
+If Git reports unrelated histories, stop and use the clone-first approach instead of forcing a push. Never use `--force` for this coursework submission.
+
+## Final checks
+
+1. Open the repository in a private/incognito window and confirm that it is publicly accessible.
+2. Confirm that `ecommerce.txt`, `docs/api.md`, the Postman collection, `Planning/api_plan.md`, and `Planning/api_sequence_diagram.png` are visible.
+3. Confirm that `.env`, `venv/`, database files, `staticfiles/`, media uploads, and caches are absent.
+4. Download the final ZIP only after the Part 2 commit has been pushed.
+5. Submit the required files in the course task folder and click **Request review**.

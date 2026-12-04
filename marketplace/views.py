@@ -20,6 +20,7 @@ from django.views.decorators.http import require_http_methods, require_POST
 from .cart import Cart
 from .decorators import buyer_required, role_permission_required, vendor_required
 from .emails import send_invoice_email, send_password_reset_email
+from .functions.reddit import RedditFeedError, get_reddit_posts
 from .forms import (
     CartQuantityForm,
     ForgotPasswordForm,
@@ -526,4 +527,25 @@ def password_reset_confirm(request, token):
         request,
         "marketplace/password_reset_confirm.html",
         {"form": form, "token": token},
+    )
+
+
+@require_http_methods(["GET"])
+def reddit_feed(request):
+    """Display recent Django discussions fetched from Reddit's public API."""
+
+    posts = []
+    feed_error = None
+    try:
+        posts = get_reddit_posts("django", limit=8)
+    except RedditFeedError:
+        logger.warning("Reddit feed unavailable", exc_info=True)
+        feed_error = (
+            "We could not retrieve the latest posts right now. "
+            "Please try again later."
+        )
+    return render(
+        request,
+        "marketplace/reddit_feed.html",
+        {"posts": posts, "feed_error": feed_error},
     )

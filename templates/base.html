@@ -15,6 +15,7 @@
   <header class="site-header">
     <nav class="nav nav--left" aria-label="Main navigation">
       <a href="{% url 'marketplace:home' %}">Browse</a>
+      <a href="{% url 'marketplace:reddit_feed' %}">Community</a>
       {% if is_vendor %}<a href="{% url 'marketplace:vendor_dashboard' %}">My shop</a>{% endif %}
     </nav>
     <a class="brand" href="{% url 'marketplace:home' %}" aria-label="Makers Market home">Makers<br>Market<span>.</span></a>

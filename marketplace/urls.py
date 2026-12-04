@@ -9,6 +9,7 @@ app_name = "marketplace"
 
 urlpatterns = [
     path("", views.home, name="home"),
+    path("reddit/", views.reddit_feed, name="reddit_feed"),
     path("register/", views.register, name="register"),
     path("login/", views.MarketLoginView.as_view(), name="login"),
     path("logout/", LogoutView.as_view(), name="logout"),

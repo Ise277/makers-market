@@ -1,6 +1,6 @@
 # Makers Market
 
-A Django 5.2 multi-vendor eCommerce application with role-based vendor and buyer workflows, MariaDB as its default database, session carts, transactional checkout, clean invoice emails, verified reviews, and expiring password-reset links.
+A Django 5.2 multi-vendor eCommerce application with role-based vendor and buyer workflows, MariaDB as its default database, session carts, transactional checkout, clean invoice emails, verified reviews, expiring password-reset links, a secure JSON/XML REST API, and a third-party Reddit community feed.
 
 ## Included functionality
 
@@ -11,19 +11,21 @@ A Django 5.2 multi-vendor eCommerce application with role-based vendor and buyer
 - Buyer session cart with quantity updates, removal, and stock limits.
 - Atomic checkout, inventory decrement, order history, and invoice email.
 - Verified and unverified buyer reviews with author-only editing/deletion.
+- Authenticated Django REST framework endpoints for store/product creation and store, product, and review retrieval.
+- JSON and XML representations with Basic and session authentication.
+- A responsive `/reddit/` page that retrieves r/django posts and handles upstream failures safely.
 - MariaDB environment configuration and `mysqlclient` dependency.
 - Responsive styling, accessible form errors, CSRF protection, and empty states.
-- 50 automated tests plus documented browser verification.
+- 86 automated tests plus documented HTTP and browser verification.
 
 The project ships with **no demo data and no database file**. All store, product, order, and review data is created through application functionality. Migrations and Django's post-migrate hook create only required system records and Buyers/Vendors groups.
 
 ## Setup and run
 
-The commands below are for a manual local installation; Docker is not used. After publishing this source to its own public GitHub repository, paste that repository's HTTPS address when the first command prompts for it. The project is cloned and entered **before** creating the virtual environment.
+The commands below are for a manual local installation; Docker is not used. The public project is cloned and entered **before** creating the virtual environment.
 
 ```bash
-read -p "Paste this project's public GitHub repository URL: " REPO_URL
-git clone "$REPO_URL" makers_market
+git clone https://github.com/Ise277/makers-market.git makers_market
 cd makers_market
 python3 -m venv venv
 source venv/bin/activate
@@ -98,6 +100,16 @@ python manage.py runserver
 
 Open `http://127.0.0.1:8000/`. Django admin is at `http://127.0.0.1:8000/admin/`. A superuser is optional for the storefront and is created only when you run the command above.
 
+## Part 2 API and Reddit feed
+
+- API documentation and request examples: `docs/api.md`.
+- Importable Postman collection: `docs/makers_market_api.postman_collection.json`.
+- Resource/permission planning: `Planning/api_plan.md`.
+- API sequence diagram: `Planning/api_sequence_diagram.png`.
+- Reddit community page: `http://127.0.0.1:8000/reddit/`.
+
+No model changes were needed for Part 2, so the existing migrations remain authoritative. The API adds `djangorestframework`, `djangorestframework-xml`, and `requests`; all are pinned in `requirements.txt` and installed by the setup command above.
+
 ## Email configuration
 
 Development uses Django's console email backend. Checkout invoices and reset links are printed in the terminal running `runserver`, so no real email or credentials are needed.
@@ -150,16 +162,22 @@ makers_market/
 │   ├── static/marketplace/
 │   ├── templates/marketplace/
 │   ├── tests/
+│   ├── functions/reddit.py  # third-party API helper
+│   ├── api_views.py         # authenticated REST endpoints
+│   ├── api_urls.py          # /api/ resource routes
+│   ├── serializers.py       # JSON/XML model representations
 │   ├── cart.py              # session cart behaviour
 │   ├── decorators.py        # group + permission guards
 │   ├── emails.py            # clean invoice and reset messages
 │   ├── forms.py             # validated input
 │   ├── models.py            # stores, products, orders, reviews, tokens
 │   ├── signals.py           # role permissions after migration
-│   ├── urls.py              # named routes
+│   ├── urls.py              # named HTML routes
 │   └── views.py             # MVT request handling
 ├── Planning/                # requirements, UI, security, failure plan, diagrams
+├── docs/api.md              # Part 2 endpoint and Postman guide
 ├── docs/testing.md
+├── ecommerce.txt            # real public repository URL
 ├── research_answers.md
 ├── .env.example
 ├── .gitignore
@@ -170,7 +188,7 @@ makers_market/
 
 ## GitHub publication
 
-The project needs its own public repository. Follow `github_publishing.md` to publish it and create `ecommerce.txt` with the resulting real URL. No repository address has been fabricated in this source package.
+The public repository is `https://github.com/Ise277/makers-market`, also recorded in `ecommerce.txt`. Follow `github_publishing.md` to commit and push the Part 2 update without exposing environment files or forcing history.
 
 ## Development and production note
 
